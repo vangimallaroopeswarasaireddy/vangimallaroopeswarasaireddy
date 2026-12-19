@@ -1,0 +1,15 @@
+{
+  "name": "vrsr-developer-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Developer portfolio for Vangimalla Roopeswara Sai Reddy — zero-build static HTML5, CSS3, and ES6+ JavaScript.",
+  "scripts": {
+    "check": "node scripts/verify-portfolio.mjs",
+    "test": "node scripts/verify-portfolio.mjs",
+    "lint:js": "node --check script.js && node --check scripts/verify-portfolio.mjs",
+    "serve": "node scripts/dev-server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
