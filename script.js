@@ -1,64 +1,103 @@
-// Page load animation
-window.addEventListener("load", () => {
-  document.body.classList.remove("preload");
-  document.body.classList.add("loaded");
-});
+"use strict";
 
-// Toast
-function showToast(message) {
-  const toast = document.getElementById("toast");
-  toast.textContent = message;
-  toast.classList.add("show");
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
 
-  setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+    menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+      navLinks.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.setAttribute("aria-label", "Open navigation");
+    }
+  });
 }
 
-// Copy email
-const copyBtn = document.getElementById("copyBtn");
-const emailText = document.getElementById("email");
+const year = document.getElementById("year");
+if (year) year.textContent = String(new Date().getFullYear());
 
-copyBtn.addEventListener("click", () => {
-  navigator.clipboard.writeText(emailText.textContent);
-  showToast("Email copied");
-});
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(message) {
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("show");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2800);
+}
 
-// Form submit
 const form = document.getElementById("contactForm");
-const submitBtn = document.getElementById("submitBtn");
-const successMsg = document.getElementById("formSuccess");
-const errorMsg = document.getElementById("formError");
+const submitButton = document.getElementById("submitBtn");
+const formStatus = document.getElementById("formStatus");
 
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
+if (form && submitButton && formStatus) {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    formStatus.textContent = "";
+    formStatus.classList.remove("error");
 
-  successMsg.style.display = "none";
-  errorMsg.style.display = "none";
+    if (!form.reportValidity()) return;
 
-  submitBtn.classList.add("loading");
-  submitBtn.disabled = true;
+    submitButton.disabled = true;
+    submitButton.classList.add("loading");
+    submitButton.setAttribute("aria-busy", "true");
 
-  try {
-    const response = await fetch(form.action, {
-      method: "POST",
-      body: new FormData(form),
-      headers: { Accept: "application/json" }
-    });
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
 
-    if (response.ok) {
+      if (!response.ok) {
+        let message = "Message could not be sent. Please email me directly.";
+        try {
+          const result = await response.json();
+          if (result && result.errors && result.errors.length) {
+            message = result.errors.map((item) => item.message).join(" ");
+          }
+        } catch (_) {
+          // Keep the clear fallback message when the response is not JSON.
+        }
+        throw new Error(message);
+      }
+
       form.reset();
-      successMsg.style.display = "block";
-      showToast("Message sent");
-    } else {
-      errorMsg.style.display = "block";
-      showToast("Submission failed");
+      formStatus.textContent = "Thanks! Your message has been sent.";
+      showToast("Message sent successfully");
+    } catch (error) {
+      formStatus.textContent = error.message || "Something went wrong. Please email me directly.";
+      formStatus.classList.add("error");
+    } finally {
+      submitButton.disabled = false;
+      submitButton.classList.remove("loading");
+      submitButton.removeAttribute("aria-busy");
     }
-  } catch {
-    errorMsg.style.display = "block";
-    showToast("Network error");
-  } finally {
-    submitBtn.classList.remove("loading");
-    submitBtn.disabled = false;
-  }
+  });
+}
+
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", (event) => {
+    const targetId = anchor.getAttribute("href");
+    if (!targetId || targetId === "#") return;
+    const target = document.querySelector(targetId);
+    if (!target) return;
+    event.preventDefault();
+    target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    history.replaceState(null, "", targetId);
+  });
 });
