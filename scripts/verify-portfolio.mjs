@@ -100,7 +100,7 @@ check('Vendored @shulya/liquid-glass runtime & MIT LICENSE present', ['vendor/li
 // 7. Project data alignment check (every HTML project-detail-btn maps to a PROJECTS key)
 const detailIds = [...indexHtml.matchAll(/data-project="([^"]+)"/g)].map((m) => m[1]);
 const missingProjectData = detailIds.filter((id) => !scriptJs.includes(`'${id}':`));
-check('Every project modal trigger maps to verified data in script.js', detailIds.length === 8 && missingProjectData.length === 0, `Missing: ${missingProjectData.join(', ')}`);
+check('Every project modal trigger maps to verified data in script.js', detailIds.length === 9 && missingProjectData.length === 0, `Missing: ${missingProjectData.join(', ')}`);
 
 console.log(`\nSummary: ${passed} passed, ${failed} failed.`);
 if (failed > 0) process.exit(1);

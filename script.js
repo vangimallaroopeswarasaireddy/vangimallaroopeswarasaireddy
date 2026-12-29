@@ -66,6 +66,35 @@
       repoUrl: 'https://github.com/vangimallaroopeswarasaireddy/ipl-auction',
       liveUrl: 'https://floral-bird-d0b6.roopeswara123456.workers.dev/'
     },
+    'smart-attendance-rfid': {
+      title: 'Smart Attendance System Using RFID and ESP32',
+      category: 'IoT & Full-Stack · Hardware & Web',
+      purpose:
+        'IoT-based attendance management system using ESP32 and RFID technology to identify students and automate attendance recording, with real-time hardware feedback and a web dashboard for viewing and exporting records.',
+      architecture:
+        'ESP32 microcontroller integrated with an MFRC522 RFID reader, DS3231 RTC module, 20×4 LCD, LEDs, and buzzer communicates with a Python FastAPI backend backed by MySQL. The backend validates scanned RFID cards, stores attendance records, and prevents duplicate entries, paired with an HTML, CSS, and JavaScript web dashboard.',
+      features: [
+        'Integrates MFRC522 RFID reader and DS3231 RTC to capture student IDs, dates, times, and automatically identify academic periods (P1–P7)',
+        'Python FastAPI backend integrated with MySQL to validate RFID cards, store attendance records, and prevent duplicate entries',
+        'Web dashboard for viewing attendance records with date and period filters and CSV export',
+        'Real-time system status and attendance feedback via a 20×4 LCD, LEDs, and buzzer'
+      ],
+      stack: [
+        'ESP32',
+        'MFRC522',
+        'DS3231 RTC',
+        '20×4 LCD',
+        'LEDs & Buzzer',
+        'Python',
+        'FastAPI',
+        'MySQL',
+        'HTML',
+        'CSS',
+        'JavaScript'
+      ],
+      repoUrl: null,
+      liveUrl: null
+    },
     'secure-password-manager': {
       title: 'Secure Password Manager Monorepo',
       category: 'Security & Multi-Platform · Prototype (Jun 2026)',
@@ -418,8 +447,8 @@
       const total = projectCards.length;
       projectsStatus.textContent =
         visibleCount === total
-          ? `Showing ${total} of ${total} verified projects`
-          : `Showing ${visibleCount} of ${total} verified projects`;
+          ? `Showing ${total} of ${total} projects`
+          : `Showing ${visibleCount} of ${total} projects`;
     }
 
     if (projectsEmpty) {
@@ -524,6 +553,7 @@
       if (project.repoUrl) {
         modalFooter.appendChild(createExternalLink(project.repoUrl, 'View GitHub Repository', 'btn btn-secondary btn-sm'));
       }
+      modalFooter.hidden = !modalFooter.hasChildNodes();
     }
 
     modalBackdrop.hidden = false;

@@ -342,8 +342,8 @@
           </div>
           <div class="profile-facts">
             <div class="fact-box">
-              <span class="fact-value">8</span>
-              <span class="fact-label">Verified Projects</span>
+              <span class="fact-value">9</span>
+              <span class="fact-label">Projects</span>
             </div>
             <div class="fact-box">
               <span class="fact-value">6</span>
@@ -640,16 +640,17 @@
           <p class="section-eyebrow">03 / Projects</p>
           <h2 id="projects-heading" class="section-title">Featured Engineering Projects</h2>
           <p class="section-subtitle">
-            Every project links directly to its real GitHub repository and verified live deployment where available.
+            Software, cloud, and IoT engineering projects — linking to public GitHub repositories and verified live deployments where available.
           </p>
         </div>
 
         <div class="projects-controls">
           <div class="filter-group" role="group" aria-label="Filter projects by category">
-            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (8)</button>
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (9)</button>
             <button type="button" class="filter-btn" data-filter="cloud-fullstack" aria-pressed="false">Full-Stack &amp; Cloud</button>
             <button type="button" class="filter-btn" data-filter="mobile-security" aria-pressed="false">Mobile &amp; Security</button>
             <button type="button" class="filter-btn" data-filter="algorithms-backend" aria-pressed="false">Algorithms &amp; Backend</button>
+            <button type="button" class="filter-btn" data-filter="iot-embedded" aria-pressed="false">IoT &amp; Embedded</button>
             <button type="button" class="filter-btn" data-filter="frontend" aria-pressed="false">Frontend Web</button>
           </div>
 
@@ -670,7 +671,7 @@
         </div>
 
         <p id="projectsStatus" class="projects-status-bar" aria-live="polite">
-          Showing 8 of 8 verified projects
+          Showing 9 of 9 projects
         </p>
 
         <div id="projectsGrid" class="projects-grid">
@@ -774,7 +775,42 @@
             </div>
           </article>
 
-          <!-- 3. Secure Password Manager -->
+          <!-- 3. Smart Attendance System Using RFID and ESP32 -->
+          <article
+            class="project-card"
+            data-project-id="smart-attendance-rfid"
+            data-categories="iot-embedded algorithms-backend"
+            data-search="smart attendance system rfid esp32 mfrc522 ds3231 rtc fastapi python mysql html css javascript lcd led buzzer p1 p7 csv export iot embedded dashboard"
+          >
+            <div class="project-top">
+              <span class="project-category">IoT &amp; Full-Stack</span>
+              <span class="badge badge-neutral">IoT · Hardware &amp; Web</span>
+            </div>
+            <h3 class="project-title">Smart Attendance System Using RFID and ESP32</h3>
+            <p class="project-desc">
+              IoT-based attendance management system using ESP32, an MFRC522 RFID reader, and a
+              DS3231 RTC to identify students, capture dates and times, and automatically identify
+              academic periods (P1–P7) with real-time 20×4 LCD, LED, and buzzer feedback. Backed by a
+              Python FastAPI + MySQL API that validates RFID cards and prevents duplicate entries,
+              paired with a web dashboard for date/period filtering and CSV export.
+            </p>
+            <ul class="project-tech" aria-label="Technologies used">
+              <li>ESP32</li>
+              <li>MFRC522</li>
+              <li>DS3231 RTC</li>
+              <li>FastAPI</li>
+              <li>MySQL</li>
+              <li>HTML / CSS / JS</li>
+              <li>20×4 LCD</li>
+            </ul>
+            <div class="project-actions">
+              <button type="button" class="btn btn-secondary btn-sm project-detail-btn" data-project="smart-attendance-rfid">
+                Architecture
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. Secure Password Manager -->
           <article
             class="project-card"
             data-project-id="secure-password-manager"
@@ -815,7 +851,7 @@
             </div>
           </article>
 
-          <!-- 4. Water Distribution Network Optimizer (DAA) -->
+          <!-- 5. Water Distribution Network Optimizer (DAA) -->
           <article
             class="project-card"
             data-project-id="daa-water-optimizer"
@@ -856,7 +892,7 @@
             </div>
           </article>
 
-          <!-- 5. Banking Management System (DSA) -->
+          <!-- 6. Banking Management System (DSA) -->
           <article
             class="project-card"
             data-project-id="dsa-banking"
@@ -905,7 +941,7 @@
             </div>
           </article>
 
-          <!-- 6. Task Manager with Progress Tracker -->
+          <!-- 7. Task Manager with Progress Tracker -->
           <article
             class="project-card"
             data-project-id="task-manager-ibm"
@@ -953,7 +989,7 @@
             </div>
           </article>
 
-          <!-- 7. VRSR Online Bookstore -->
+          <!-- 8. VRSR Online Bookstore -->
           <article
             class="project-card"
             data-project-id="vrsr-bookstore"
@@ -1000,7 +1036,7 @@
             </div>
           </article>
 
-          <!-- 8. Backbenches Coffee -->
+          <!-- 9. Backbenches Coffee -->
           <article
             class="project-card"
             data-project-id="backbenches-coffee"
