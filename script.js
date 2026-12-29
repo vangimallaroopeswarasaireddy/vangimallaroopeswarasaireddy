@@ -64,7 +64,7 @@
         'Docker Compose'
       ],
       repoUrl: 'https://github.com/vangimallaroopeswarasaireddy/ipl-auction',
-      liveUrl: 'https://floral-bird-d0b6.roopeswara123456.workers.dev/'
+      liveUrl: 'https://ipl-auction-web-fncs.onrender.com/'
     },
     'smart-attendance-rfid': {
       title: 'Smart Attendance System Using RFID and ESP32',
