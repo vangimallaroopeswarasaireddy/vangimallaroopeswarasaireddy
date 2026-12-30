@@ -25,7 +25,7 @@ const styleCss = fs.readFileSync(path.join(rootDir, 'style.css'), 'utf8');
 const scriptJs = fs.readFileSync(path.join(rootDir, 'script.js'), 'utf8');
 
 // 1. JavaScript syntax checks
-for (const jsFile of ['script.js', 'js/liquid-glass-init.mjs', 'scripts/dev-server.mjs', 'scripts/verify-portfolio.mjs']) {
+for (const jsFile of ['script.js', 'js/liquid-glass-init.mjs', 'js/portfolio-3d.mjs', 'js/avatar-host.mjs', 'js/editorial-motion.mjs', 'scripts/dev-server.mjs', 'scripts/verify-portfolio.mjs']) {
   try {
     execFileSync(process.execPath, ['--check', path.join(rootDir, jsFile)], { stdio: 'pipe' });
     check(`JS syntax valid (${jsFile})`, true);
@@ -70,7 +70,11 @@ const faviconPngSize = fs.statSync(path.join(rootDir, 'assets/favicon.png')).siz
 const profileOptSize = fs.statSync(path.join(rootDir, 'assets/profile-optimized.jpg')).size;
 const resumeSize = fs.statSync(path.join(rootDir, 'assets/resume.pdf')).size;
 check(`Favicon PNG size <= 20 KB (${faviconPngSize} B)`, faviconPngSize <= 20 * 1024);
-check(`Optimized profile image size <= 80 KB (${profileOptSize} B)`, profileOptSize <= 80 * 1024);
+check('Optimized profile image size <= 80 KB (' + profileOptSize + ' B)', profileOptSize <= 80 * 1024);
+const avatarHalfSize = fs.statSync(path.join(rootDir, 'assets/roopeswara-halfbody.webp')).size;
+const avatarMouthSize = fs.statSync(path.join(rootDir, 'assets/roopeswara-mouth-talk.webp')).size;
+check(`Half-body avatar WebP size <= 150 KB (${avatarHalfSize} B)`, avatarHalfSize <= 150 * 1024);
+check(`Talking mouth overlay WebP size <= 20 KB (${avatarMouthSize} B)`, avatarMouthSize <= 20 * 1024);
 check(`Resume PDF present and non-empty (${resumeSize} B)`, resumeSize > 10000);
 
 // 5. Security checks
@@ -96,6 +100,7 @@ check('JSON-LD structured data is valid JSON', (() => {
 })());
 check('robots.txt, sitemap.xml, and 404.html exist', ['robots.txt', 'sitemap.xml', '404.html'].every((f) => fs.existsSync(path.join(rootDir, f))));
 check('Vendored @shulya/liquid-glass runtime & MIT LICENSE present', ['vendor/liquid-glass/index.mjs', 'vendor/liquid-glass/LICENSE'].every((f) => fs.existsSync(path.join(rootDir, f))));
+check('Vendored Three.js r188 runtime & MIT LICENSE present', ['vendor/three/three.module.min.js', 'vendor/three/three.core.js', 'vendor/three/LICENSE'].every((f) => fs.existsSync(path.join(rootDir, f))));
 
 // 7. Project data alignment check (every HTML project-detail-btn maps to a PROJECTS key)
 const detailIds = [...indexHtml.matchAll(/data-project="([^"]+)"/g)].map((m) => m[1]);

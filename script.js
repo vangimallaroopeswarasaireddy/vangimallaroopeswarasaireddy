@@ -92,7 +92,7 @@
         'CSS',
         'JavaScript'
       ],
-      repoUrl: null,
+      repoUrl: 'https://github.com/vangimallaroopeswarasaireddy/Smart-Attendance-System-Using-RFID-and-ESP32',
       liveUrl: null
     },
     'secure-password-manager': {
@@ -305,6 +305,12 @@
     }
     if (window.vrsrLiquidGlass && typeof window.vrsrLiquidGlass.syncTheme === 'function') {
       window.vrsrLiquidGlass.syncTheme();
+    }
+    if (window.vrsr3D && typeof window.vrsr3D.syncTheme === 'function') {
+      window.vrsr3D.syncTheme();
+    }
+    if (typeof window.vrsrMapRedraw === 'function') {
+      window.vrsrMapRedraw();
     }
   }
 
